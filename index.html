@@ -236,15 +236,14 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 button,a,.tile,.card{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 .pcard{overflow:clip}
 .mapw{position:relative;margin-top:22px}.mapw .map{margin-top:0}
-.mapov{display:none}
+.mapw .mapph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center}
+.mapph b{font-size:15px}.mapph p{margin:0;max-width:420px;font-size:13px;color:var(--mut)}.mapph p a{color:inherit;text-decoration:underline}
+.mapph .btn{margin-top:4px}
 .sum .btn{margin-top:0;min-height:52px}
 .sum .btn+.btn{margin-top:10px}
 .sum .btn.o2{background:transparent;color:var(--onacc);border:1px solid color-mix(in srgb,var(--onacc) 40%,transparent)}
 .sum a.lnk{display:block;text-align:center;margin-top:10px;padding:10px 0}
 @media(hover:none){
-.mapov{display:flex;position:absolute;inset:0;align-items:flex-end;justify-content:center;padding:14px;border:0;border-radius:16px;background:transparent;color:var(--fg);font:inherit;font-size:13px;cursor:pointer}
-.mapov span{padding:7px 14px;border-radius:99px;background:var(--card);border:1px solid var(--line)}
-.mapw.on .mapov{display:none}
 .corner{display:none}
 .card:not(.sel):hover{border-color:var(--line);box-shadow:none}
 .tile:not([aria-pressed=true]):hover{border-color:var(--line)}
@@ -459,7 +458,6 @@ header .w{padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max
 .term-ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--fg) 7%,transparent)}
 .term-ic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .term,.term *{hyphens:manual;-webkit-hyphens:manual}
-.mapov span{border-radius:10px}
 .term b{display:block;font-size:15px;line-height:1.3;color:var(--fg)}
 .term .t2{display:block;margin-top:2px;font-size:13.5px;line-height:1.4;color:var(--mut)}
 
@@ -770,7 +768,7 @@ section{padding:28px 0}
 <address><div class="loc-head"><svg class="ico-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg><b>Schmitzberg 5, 3312 Wallsee</b></div></address>
 <a class="btn" id="routebtn" href="https://www.google.com/maps/dir/?api=1&destination=Schmitzberg+5,+3312+Wallsee" target="_blank" rel="noopener"><svg class="ico-route" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>Route planen</a>
 <div class="term"><b class="term-t"><span class="term-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>Nur nach Terminvereinbarung</b><span class="t2">Bitte vorab per WhatsApp, E-Mail oder Telefon anfragen.</span></div>
-<div class="mapw" id="mapw"><iframe class="map" title="Karte Schmitzberg 5, 3312 Wallsee" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Schmitzberg+5,+3312+Wallsee&z=14&output=embed"></iframe><button type="button" class="mapov" id="mapov" aria-label="Karte aktivieren"><span>Karte antippen zum Bedienen</span></button></div>
+<div class="mapw" id="mapw"><div class="map mapph" id="mapph"><b>Karte von Google Maps</b><p>Beim Laden der Karte werden Daten (z.&nbsp;B. Ihre IP-Adresse) an Google übertragen. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p><button type="button" class="btn" id="mapload">Karte laden</button></div></div>
 <div class="soc"><a class="soc-b soc-ig" href="https://www.instagram.com/gs_carcare/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a class="soc-b soc-tt" href="https://www.tiktok.com/@gs_carcare" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 3c.3 2.4 1.7 4.1 4 4.3v3.1c-1.5.1-2.9-.4-4-1.2v6.2c0 3.2-2.4 5.6-5.5 5.6-3 0-5.4-2.4-5.4-5.4 0-3.3 2.8-5.8 6.2-5.3v3.2c-1.6-.4-3 .7-3 2.1 0 1.2.9 2.1 2.1 2.1 1.3 0 2.2-.9 2.2-2.4V3h3.4z"/></svg><span>TikTok</span></a><a class="soc-b soc-wa" href="https://wa.me/436805020884" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm.01 1.67c2.2 0 4.26.86 5.82 2.42a8.23 8.23 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24zm4.52 11.64c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.02-1.24-.74-.66-1.25-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.58.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.18-.48-.3z"/></svg><span>WhatsApp</span></a><a class="soc-b" href="https://www.google.com/searchviewer/10?svid=CCYSESoPCg0vZy8xMXAyOG0zNDR3GAo" target="_blank" rel="noopener"><svg  viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Google Rezensionen</span></a></div>
 </div></section>
 </main>
@@ -1184,9 +1182,13 @@ document.addEventListener("click",e=>{
   setTimeout(()=>pc.classList.remove("pulse"),1400);
 });
 showCfg();
-const mw=$("#mapw");
-$("#mapov").onclick=()=>mw.classList.add("on");
-document.addEventListener("touchstart",e=>{if(!mw.contains(e.target))mw.classList.remove("on")},{passive:true});
+$("#mapload").onclick=()=>{
+  const f=document.createElement("iframe");
+  f.className="map";f.title="Karte Schmitzberg 5, 3312 Wallsee";
+  f.referrerPolicy="no-referrer-when-downgrade";
+  f.src="https://www.google.com/maps?q=Schmitzberg+5,+3312+Wallsee&z=14&output=embed";
+  $("#mapph").replaceWith(f);
+};
 sync();
 const tabs=$$(".tabs button");
 tabs.forEach(b=>b.addEventListener("click",()=>tabs.forEach(t=>{const on=t===b;t.setAttribute("aria-selected",on);document.getElementById(t.getAttribute("aria-controls")).hidden=!on})));
